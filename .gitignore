@@ -1,0 +1,13 @@
+# secrets / runtime state — never commit
+.env
+claude/.credentials.json
+claude/.mcp-auth.json
+claude/.claude.json.backup
+claude/projects/
+claude/history.jsonl
+claude/todos/
+claude/statsig/
+claude/ide/
+work/
+*.zip
+*.bundle

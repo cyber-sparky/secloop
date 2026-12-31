@@ -1,0 +1,44 @@
+services:
+  secloop:
+    build: .
+    container_name: secloop
+    init: true
+    shm_size: "512m"
+    stdin_open: true
+    tty: true
+    ports:
+      # Colima: published ports land on the MAC's localhost only, never the LAN.
+      - "54545:54545"    # OAuth callback: claude setup-token / jira-connect.sh
+      - "8080:8080"      # mitmproxy phone-capture listener (mitm-start.sh)
+    environment:
+      CLAUDE_CODE_OAUTH_TOKEN: ${CLAUDE_CODE_OAUTH_TOKEN:-}
+      CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: "1"
+      MCP_OAUTH_CALLBACK_PORT: "54545"
+    volumes:
+      - ./claude:/root/.claude   # playbook, settings, commands, MCP tokens, sessions
+      - ./work:/root/work        # engagements; project-scope .mcp.json lands here
+      - ./.env:/root/.env:ro     # read by jira-mcp.sh (Jira fallback) — cp .env.example .env FIRST
+      # HOST FILE ACCESS — the agent sees ONLY what you mount. Read-only for source:
+      # - /Users/<you>/projects/myapp:/mnt/src:ro
+    command: ["sleep", "infinity"]
+
+  mobsf:
+    image: opensecurity/mobile-security-framework-mobsf:latest
+    container_name: mobsf
+    platform: linux/amd64   # no arm64 build — needs Rosetta (colima start --vm-type vz --vz-rosetta)
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      - mobsf-data:/root/.MobSF
+
+  # Practice target — proves the rig end-to-end. Only starts with:
+  #   docker compose --profile practice up -d
+  # The agent reaches it at http://juice-shop:3000 (same compose network).
+  juice-shop:
+    image: bkimminich/juice-shop:latest
+    container_name: juice-shop
+    profiles: ["practice"]
+
+volumes:
+  mobsf-data:

@@ -1,0 +1,16 @@
+ENGAGEMENT NAME:
+TICKET (Jira key + URL):
+CLIENT / PRODUCT:
+OPERATOR (you):
+AUTHORIZED BY (ticket ref / lead / policy):
+TEST WINDOW (UTC):
+IN-SCOPE TARGETS (exact: staging URLs, hostnames, repo paths or :ro mounts, APK/IPA files, cloud account IDs):
+EXPLICITLY OUT OF SCOPE (default: production, third-party infra, staff):
+ENGAGEMENT RULES:
+  - no denial-of-service / stress testing
+  - no social engineering or phishing of staff
+  - no exfiltration of real personal data (synthetic records only; proof of access is enough)
+  - rate-limit active scans (threads <= 10, avoid peak hours)
+  - stop and notify operator if production impact is suspected
+EVIDENCE STORAGE: ./evidence/
+NOTES:

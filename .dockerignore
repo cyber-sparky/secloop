@@ -1,0 +1,7 @@
+# keep build contexts lean and engagement data out of Docker's reach
+.env
+work/
+claude/
+.git/
+*.zip
+*.bundle
